@@ -4,7 +4,8 @@ import pygame
 from logger import log_state
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
-
+from logger import log_event
+import sys
 def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -27,6 +28,11 @@ def main():
             if event.type == pygame.QUIT:
                 return
         updatable.update(dt)
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         screen.fill("black")
         for i in drawable:
             i.draw(screen)
